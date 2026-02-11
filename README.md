@@ -39,7 +39,11 @@ This project solves that by extracting the knowledge from the video and repackag
 .
 ├── README.md                              # This file
 ├── .claude/
-│   └── settings.json                      # Claude Code config (agent teams enabled)
+│   ├── settings.json                      # Claude Code config (agent teams enabled)
+│   └── skills/
+│       └── transcript-to-tutorial/        # Reusable skill for video-to-tutorial conversion
+│           ├── SKILL.md                   # 7-phase pipeline skill definition
+│           └── tutorial-template.md       # Output template for generated tutorials
 ├── docs/
 │   ├── 10_claude_code_tricks_tutorial.md   # The tutorial (main deliverable)
 │   ├── conversion_process.md              # How the conversion was done
@@ -97,6 +101,8 @@ The video referenced an `MCP_CLI` experimental flag for reducing context bloat. 
 **Understand the process**: Read [`docs/conversion_process.md`](docs/conversion_process.md) for the full methodology.
 
 **Replicate for your own video**: The conversion process doc includes a step-by-step template in its final section.
+
+**Use the Claude Code skill**: Run `/transcript-to-tutorial <path-to-transcript>` in Claude Code to automate the pipeline. The skill is at [`.claude/skills/transcript-to-tutorial/SKILL.md`](.claude/skills/transcript-to-tutorial/SKILL.md).
 
 ## What Makes the Tutorial Self-Contained
 
